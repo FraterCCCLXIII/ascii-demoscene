@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Art Effects Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Consolas', 'Monaco', 'Courier New', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 h-screen font-sans flex overflow-hidden">
+
+    <!-- Left Sidebar Navigation: ASCII Style -->
+    <nav id="left-nav" class="flex-shrink-0 w-64 p-4 bg-black border-r border-white/20 flex flex-col justify-start font-mono nav-scrollable overflow-y-auto">
+        <!-- ASCII Title Block -->
+        <div class="text-white mb-4">
+            <h2 class="text-xl font-bold pb-1 text-cyan-400">
+                ASCIIMATION
+            </h2>
+        </div>
+
+        <!-- Button Container: vertical flex column, left-aligned -->
+        <div class="flex flex-col gap-2 w-full">
+            
+            <button id="btn-cube" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Spinning Cube
+            </button>
+            <button id="btn-vortex" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Vortex Swirl
+            </button>
+            <button id="btn-matrix" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Matrix Rain
+            </button>
+            <button id="btn-chaoticglitch" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Chaotic Glitch
+            </button>
+            <button id="btn-waveglitch" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Wave Glitch
+            </button>
+            
+
+            <button id="btn-mountain" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                3D Mountain
+            </button>
+            <button id="btn-topoflow" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Topographic Flow
+            </button>
+            <button id="btn-colorpulse" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Color Pulse Map
+            </button>
+             <button id="btn-matrixtopo" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Matrix Terrain Flow
+            </button>
+            <button id="btn-pulsefield" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Pulse Field
+            </button>
+            <button id="btn-digitalrain" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Particle Storm
+            </button>
+            <button id="btn-progress" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Progress Bars
+            </button>
+            <button id="btn-spinner" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                CLI Spinners
+            </button>
+            <button id="btn-typing" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Typewriter
+            </button>
+            <button id="btn-crystal" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Crystal Matrix
+            </button>
+            <button id="btn-torus" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                ASCII Torus
+            </button>
+            <button id="btn-plasma" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Plasma Wave
+            </button>
+            <button id="btn-vortex-tunnel" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Vortex Tunnel
+            </button>
+            <button id="btn-sine" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Sine Scroller
+            </button>
+            <button id="btn-starfield" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Starfield Noise
+            </button>
+            <button id="btn-ripples" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Radial Ripples
+            </button>
+            <button id="btn-3dplane" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                3D Plane Rotate
+            </button>
+            <button id="btn-diagonal" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Diagonal Rain
+            </button>
+            <button id="btn-wavy" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Wavy Bars
+            </button>
+            <button id="btn-checker" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Pulsing Checkers
+            </button>
+            <button id="btn-spiral" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Psychedelic Swirl
+            </button>
+            <button id="btn-streamfall" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Digital Streamfall
+            </button>
+            
+            <!-- 50 New Effects -->
+            <button id="btn-binaryrain" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Binary Rain
+            </button>
+
+            <button id="btn-voxel" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Voxel World
+            </button>
+            <button id="btn-sparklines" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Sparklines
+            </button>
+            <button id="btn-loading" class="scene-button bg-black text-white py-1 px-2 border border-gray-700 hover:bg-gray-800 transition duration-100 w-full text-left text-xs">
+                Loading Animation
+            </button>
+
+            <!-- SHADING TOGGLE BUTTON (Keep hidden unless Voxel is active) -->
+            <button id="btn-shading-toggle" class="scene-button mt-1 bg-black text-gray-400 py-1 px-2 border border-gray-600 hover:border-gray-500 transition duration-100 active:bg-gray-900/50 w-full text-left text-xs" style="display:none;">
+                ◻ Simple Shading
+            </button>
+            
+        </div>
+    </nav>
+
+    <!-- Main Content and ASCII Grid - takes all remaining space -->
+    <main id="main-container" class="flex-grow h-full scene-container">
+        <!-- NOTE: The 'pre' tag is styled to look like a canvas -->
+        <pre id="ascii-output" class="transition duration-300"></pre>
+        <!-- Dynamic control info for FPS scenes -->
+        <div id="controls-label" class="controls-info text-yellow-400">
+            STATUS: Initializing...
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

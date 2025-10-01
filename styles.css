@@ -1,0 +1,83 @@
+/* Reset body margins and ensure it defines the screen height */
+body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none; 
+}
+
+/* Essential style for an ASCII grid display */
+#ascii-output {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    white-space: pre; /* Preserves whitespace and line breaks */
+    letter-spacing: 0; /* Important for alignment */
+    line-height: 1.0; /* Crucial for tight vertical packing */
+    font-size: 10px; /* Keep fixed font size for calculation */
+    overflow: hidden;
+    
+    width: 100%; 
+    height: 100%;
+    margin: 0;
+    padding: 0; 
+    
+    color: #00ff00; /* Default color for the Matrix/Terminal feel */
+    background-color: #1a1a1a;
+    user-select: none;
+    cursor: default;
+}
+
+.scene-container {
+    position: relative; 
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;  
+    width: 100%;
+    height: 100%; 
+}
+
+/* Base style for ASCII-themed buttons */
+.scene-button {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Custom scrollbar for navigation */
+.nav-scrollable {
+    scrollbar-width: thin;
+    scrollbar-color: #00ff00 #1a1a1a;
+}
+
+.nav-scrollable::-webkit-scrollbar {
+    width: 8px;
+}
+
+.nav-scrollable::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border: 1px solid #333;
+}
+
+.nav-scrollable::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border: 1px solid #00cc00;
+    border-radius: 0;
+}
+
+.nav-scrollable::-webkit-scrollbar-thumb:hover {
+    background: #00cc00;
+}
+
+.nav-scrollable::-webkit-scrollbar-corner {
+    background: #1a1a1a;
+}
+
+.controls-info {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    padding: 4px 8px;
+    font-family: monospace;
+    font-size: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    pointer-events: none;
+    z-index: 10;
+}
